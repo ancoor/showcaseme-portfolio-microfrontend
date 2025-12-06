@@ -7,25 +7,31 @@ import { MOCK_PORTFOLIO_DATA } from "../constants";
 interface PortfolioRendererProps {
   username: string;
   theme?: string;
+  initialData?: PortfolioData | null;
 }
 
 const PortfolioRenderer = ({
   username,
   theme = "cyberpunk",
+  initialData,
 }: PortfolioRendererProps) => {
   const [data, setData] = useState<PortfolioData | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // TODO: Fetch portfolio data from API
-    // For now, using mock data
-    setData({
-      ...MOCK_PORTFOLIO_DATA,
-      username,
-      theme,
-    });
-    setLoading(false);
-  }, [username, theme]);
+    if (initialData) {
+      setData(initialData);
+      setLoading(false);
+    } else {
+      // Fallback to mock data if no initialData provided (or implement fetch here)
+      setData({
+        ...MOCK_PORTFOLIO_DATA,
+        username,
+        theme,
+      });
+      setLoading(false);
+    }
+  }, [username, theme, initialData]);
 
   if (loading) {
     return <AnimatedLoader />;
